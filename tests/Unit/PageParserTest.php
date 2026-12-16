@@ -100,6 +100,23 @@ test('files missing from the disk are parsed', function () {
   expect($result['multiple_images'])->toHaveCount(2);
 });
 
+test('resized images missing from the disk are parsed', function () {
+  // Resizing a missing image creates a variation with a zero height
+  $result = withoutErrors(
+    E_WARNING,
+    static fn() => (new PageParser())
+      ->input(getPageWithMissingFiles())
+      ->hookBeforeImageParse(function ($args) {
+        $args->image = $args->image->width(300);
+      })
+      ->toArray(),
+  );
+
+  expect($result['single_image']['width'])->toBe(300);
+  expect($result['single_image']['height'])->toBe(0);
+  expect($result['single_image']['_ratio'])->toBeNull();
+});
+
 test('Pagefile', function () {
   $result = (new PageParser())->input(getPage())->toArray();
   expect($result['single_file'])->toBeArray();
