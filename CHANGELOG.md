@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2.5.1
+
+### Bug fixes
+
+- Page Parser no longer fails with a division by zero error when an image hook resizes an image that is missing from the disk. `_ratio` is now `null` for images with an unknown width or height.
+
 ## 2.5.0
 
 ### New features

@@ -680,7 +680,9 @@ class PageParser
       'width' => $image->width,
       'height' => $image->height,
       '_focus' => $image->focus(),
-      '_ratio' => $image->ratio(),
+      // Variations of missing images may have a zero dimension
+      '_ratio' =>
+        $image->width > 0 && $image->height > 0 ? $image->ratio() : null,
     ];
 
     // Run AfterImageParse hooks
